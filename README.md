@@ -128,6 +128,7 @@ export class OpalToolFunction extends ToolFunction {
    * - Returns RFC 9457 compliant error responses for validation failures
    */
   @tool({
+    hipaaCompliant: false,
     name: 'tool1',
     description: 'Description of the tool',
     endpoint: '/tools/tool1',
@@ -175,6 +176,18 @@ Parameter types supported by the SDK:
 - `ParameterType.List` - arrays
 - `ParameterType.Dictionary` - objects
 
+### HIPAA compliance
+
+Every tool in this sample declares `hipaaCompliant: false` (requires `@optimizely-opal/opal-tool-ocp-sdk` 1.1.20+).
+`/discovery` then publishes `"hipaa_compliant": false` for the tool, and Mark won't let it be enabled on
+HIPAA-enabled instances. Instances without HIPAA are not affected.
+
+- Start every new tool with `hipaaCompliant: false`. Leaving the flag out publishes nothing, and the platform then
+  resolves the default.
+- Use the boolean `false`. A non-boolean value such as `'false'` throws when the tool is registered.
+- Remove the flag from a tool only after that tool has been reviewed and confirmed HIPAA-ready. Do it tool by tool.
+- Description overrides (`/overrides`) don't change the flag.
+
 ## Registring tools from OCP UI
 
 For every function marked as Opal tool function (`opal_tool` flag in `app.yml` file), OCP will allow registering tools implemented by the app to Opal directly in OCP UI. 
@@ -193,6 +206,7 @@ export class OpalToolFunction extends ToolFunction {
 
   // First tool
   @tool({
+    hipaaCompliant: false,
     name: 'greeting',
     description: 'Greets a person',
     endpoint: '/tools/greeting',
@@ -211,6 +225,7 @@ export class OpalToolFunction extends ToolFunction {
 
   // Second tool
   @tool({
+    hipaaCompliant: false,
     name: 'calculator',
     description: 'Performs arithmetic operations',
     endpoint: '/tools/calculator',
@@ -277,6 +292,7 @@ import { tool, ParameterType } from '@optimizely-opal/opal-tool-ocp-sdk';
 
 export class WeatherTools {
   @tool({
+    hipaaCompliant: false,
     name: 'get_weather',
     description: 'Gets current weather for a location',
     endpoint: '/tools/weather',
@@ -302,6 +318,7 @@ import { tool, ParameterType } from '@optimizely-opal/opal-tool-ocp-sdk';
 
 export class CalculatorTools {
   @tool({
+    hipaaCompliant: false,
     name: 'add_numbers',
     description: 'Adds two numbers together',
     endpoint: '/tools/add',

@@ -296,10 +296,10 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@optimizely-opal/opal-tool-ocp-sdk@^1.0.0-beta.3":
-  version "1.1.0"
-  resolved "https://registry.npmjs.org/@optimizely-opal/opal-tool-ocp-sdk/-/opal-tool-ocp-sdk-1.1.0.tgz#aaeaf57690d26e7448f8e4ad3a7ab83ef70ba2ed"
-  integrity sha512-yQrZEbpVsK3u8e75Zj4VSvMWy+zORKQtzcyFpk088kF7j4Th327gulbdlsLBHj8RUSacC5rkReSINw7raNn3sg==
+"@optimizely-opal/opal-tool-ocp-sdk@^1.1.20":
+  version "1.1.20"
+  resolved "https://registry.npmjs.org/@optimizely-opal/opal-tool-ocp-sdk/-/opal-tool-ocp-sdk-1.1.20.tgz#4037f1f71820fe3b3528cf5d7ae6bb7cbafe671c"
+  integrity sha512-MaMIvDLT60pLdH2waufbrQStsyi51TRjj0wp3/OIlNSAhOsNGGJM+ENoRFMMyCvWJgBwiTLsdtutbKm7vweCyw==
   dependencies:
     jose "^6.1.0"
     reflect-metadata "^0.2.2"

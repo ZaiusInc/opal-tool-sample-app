@@ -1,7 +1,7 @@
 meta:
   app_id: opal_tool_sample_app
   display_name: Sample Mark tool app
-  version: 1.0.0-dev.13
+  version: 1.0.0-dev.14
   vendor: optimizely
   summary: Mark tool to estimate time to run an experiment
   support_url: https://support.optimizely.com
