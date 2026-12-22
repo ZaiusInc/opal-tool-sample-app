@@ -56,6 +56,7 @@ export class OpalToolFunction extends ToolFunction {
    * - Returns RFC 9457 compliant error responses for validation failures
    */
   @tool({
+    hipaaCompliant: false,
     name: 'greeting',
     description: 'Greets a person in a random language (English, Spanish, or French)',
     endpoint: '/tools/greeting',
@@ -124,6 +125,7 @@ export class OpalToolFunction extends ToolFunction {
    * Today's date tool - returns the current date in a specified format
    */
   @tool({
+    hipaaCompliant: false,
     name: 'todays-date',
     description: 'Returns today\'s date in the specified format',
     endpoint: '/tools/todays-date',
